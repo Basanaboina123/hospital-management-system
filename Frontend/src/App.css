@@ -1,0 +1,3039 @@
+/* ==========================================================================
+   1. GLOBAL STYLES
+   ========================================================================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family:'Times New Roman', Times, serif;
+  background-color: #f4f7f6;
+  color: #2c3e50;
+  line-height: 1.6;
+}
+
+/* ==========================================================================
+   2. NAVBAR STYLES
+   ========================================================================== */
+.navbar {
+  background-color: #2c3e50;
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #ffffff;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.logo {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.nav-item {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.95rem;
+  padding: 6px 12px;
+  border-radius: 4px;
+  transition: background 0.2s;
+}
+
+.nav-item:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+/* Auth Buttons */
+.login-link {
+  color: #ffffff;
+  text-decoration: none;
+  padding: 6px 15px;
+  background-color: #3498db;
+  border-radius: 4px;
+}
+
+.reg-link {
+  color: #ffffff;
+  text-decoration: none;
+  padding: 6px 15px;
+  background-color: #3498db;
+  border-radius: 4px;
+}
+
+.reg-link:hover, .login-link:hover {
+  background-color: #29b94f;
+}
+
+/* User Controls */
+.user-control {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  border-left: 1px solid #455a64;
+  padding-left: 15px;
+}
+
+.welcome-msg {
+  font-weight: 400;
+  font-size: 1.2rem;
+  color: #29b94f;
+ /* text-decoration: underline;
+  text-decoration-color: rgb(95, 3, 232);*/
+  font-family: 'Times New Roman', Times, serif;
+  text-transform: capitalize;
+}
+
+.logout-btn {
+  background-color: #e74c3c;
+  color: white;
+  border: none;
+  padding: 5px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   3. CONTENT AREA
+   ========================================================================== */
+.main-content {
+  max-width: 1280px;
+  margin: 0 auto;
+  background: transparent;
+}
+
+/* Centered heading for 404/Empty States */
+h2 {
+  color: #2c3e50;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   4. RESPONSIVE DESIGN (Media Queries)
+   ========================================================================== */
+
+/* Tablets & Small Desktops */
+@media (max-width: 992px) {
+  .navbar {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+  }
+}
+
+/* Mobile Phones */
+@media (max-width: 600px) {
+  .nav-links {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Two buttons per row */
+    width: 100%;
+    gap: 10px;
+  }
+
+  .nav-item, .login-link, .reg-link {
+    text-align: center;
+    font-size: 0.85rem;
+    padding: 10px 5px;
+    background-color: rgba(255,255,255,0.05); /* Slight box feel for touch */
+  }
+
+  .user-control {
+    border-left: none;
+    border-top: 1px solid #455a64;
+    padding-left: 0;
+    padding-top: 10px;
+    width: 100%;
+    justify-content: center;
+    flex-direction: column;
+  }
+
+  .logo {
+    font-size: 1.2rem;
+  }
+}
+
+/* ==========================================================================
+   STRICT CENTERED LOGIN (NO SCROLL)
+   ========================================================================== */
+
+.login-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* Vertical Center */
+  align-items: center;     /* Horizontal Center */
+  /* Subtracting navbar height (approx 70px) to prevent vertical scroll */
+  height: calc(100vh - 110px); 
+  width: 100%;
+  overflow: hidden;        /* Disables any accidental scrolling */
+  padding: 20px;
+}
+
+.login-container h2 {
+  margin-bottom: 10px;
+  color: #2c3e50;
+  border: none;
+}
+
+/* Error Message styling */
+.login-container p[style*="color: red"] {
+  font-size: 0.85rem;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+/* Form Box */
+.login-container form {
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 380px;
+  display: flex;
+  flex-direction: column;
+}
+
+.login-container label {
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 5px;
+  color: #34495e;
+}
+
+.login-container input {
+  padding: 12px;
+  margin-bottom: 15px;
+  border: 1px solid #dcdde1;
+  border-radius: 5px;
+  font-size: 1rem;
+}
+
+.login-container input:focus {
+  outline: none;
+  border: 1.5px solid #3498db;
+}
+
+.login-container button {
+  background-color: #3498db;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 5px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s;
+  margin-top: 5px;
+}
+
+.login-container button:hover {
+  background-color: #2980b9;
+}
+
+/* Links & Footer */
+.fp {
+  display: block;
+  width: 100%;
+  max-width: 380px;
+  text-align: center;
+  margin-top: 10px;
+  font-size: 0.85rem;
+  color: #f92509;
+  text-decoration: none;
+}
+
+.fp:hover {
+  text-decoration: underline;
+}
+
+.create-one {
+  margin-top: 20px;
+  font-size: 0.9rem;
+  color: #7f8c8d;
+}
+
+.create-one a {
+  color: #3498db;
+  text-decoration: none;
+  font-weight: bold;
+}
+.create-one a:hover {
+  text-decoration: underline;
+  color: #f92509;
+}
+
+/* ==========================================================================
+   MOBILE RESPONSIVENESS
+   ========================================================================== */
+
+@media (max-width: 480px) {
+  .login-container {
+    padding: 15px;
+  }
+
+  .login-container form {
+    padding: 20px;
+    max-width: 100%;
+  }
+
+  .login-container h2 {
+    font-size: 1.5rem;
+  }
+}
+
+/* ==========================================================================
+   TABLET & SMALL LAPTOPS (max-width: 992px)
+   ========================================================================== */
+@media (max-width: 992px) {
+  .login-container {
+    /* Slightly more breathing room for tablet heights */
+    height: calc(100vh - 80px); 
+    padding: 40px;
+  }
+
+  .login-container form {
+    max-width: 350px; /* Slimmer form for vertical tablet orientation */
+    padding: 25px;
+  }
+
+  .login-container h2 {
+    font-size: 1.6rem;
+  }
+}
+
+/* ==========================================================================
+   MOBILE DEVICES (max-width: 600px)
+   ========================================================================== */
+@media (max-width: 600px) {
+  .login-container {
+    /* Important: height remains fixed to prevent scroll */
+    height: calc(100vh - 70px); 
+    padding: 15px;
+    justify-content: center; 
+  }
+
+  .login-container h2 {
+    font-size: 1.4rem;
+    margin-bottom: 5px;
+  }
+
+  .login-container form {
+    max-width: 100%; /* Form takes full available width */
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); /* Softer shadow for mobile */
+  }
+
+  .login-container input {
+    padding: 10px; /* Slightly smaller inputs to save vertical space */
+    font-size: 0.95rem;
+    margin-bottom: 12px;
+  }
+
+  .login-container button {
+    padding: 10px;
+    font-size: 0.95rem;
+  }
+
+  .fp {
+    font-size: 0.8rem;
+    margin-top: 8px;
+  }
+
+  .create-one {
+    margin-top: 15px;
+    font-size: 0.85rem;
+  }
+}
+
+/* ==========================================================================
+   REGISTRATION PAGE - GLOBAL & BASE STYLES
+   ========================================================================== */
+
+.register-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - 110px); 
+  width: 100%;
+  padding: 20px;
+  /* Resetting inline margin/maxWidth via class */
+  margin: 0 auto !important; 
+  max-width: 100% !important; 
+}
+
+.register-container h2 {
+  margin-bottom: 10px;
+  color: #2c3e50;
+  font-size: 1.8rem;
+}
+
+.register-container form {
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 400px; /* Base desktop width */
+}
+
+.register-container input {
+  width: 100%;
+  border: 1px solid #dcdde1;
+  border-radius: 6px;
+  font-size: 1rem;
+  transition: all 0.2s ease;
+}
+
+.register-container input:focus {
+  outline: none;
+  border: 1.5px solid #3498db;
+  box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+}
+
+.register-container button {
+  border-radius: 6px;
+  font-size: 1rem;
+  transition: background 0.3s ease;
+  margin-top: 10px;
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+
+/* TABLETS & SMALL LAPTOPS */
+@media (max-width: 992px) {
+  .register-container {
+    min-height: 80vh;
+    padding: 40px 20px;
+  }
+  
+  .register-container h2 {
+    font-size: 1.6rem;
+  }
+}
+
+/* LARGE PHONES / SMALL TABLETS */
+@media (max-width: 600px) {
+  .register-container {
+    height: auto; 
+    padding: 30px 15px;
+  }
+
+  .register-container form {
+    padding: 25px;
+    gap: 12px !important; /* Overriding inline gap */
+  }
+
+  .register-container h2 {
+    font-size: 1.4rem;
+  }
+
+  .register-container input {
+    font-size: 0.95rem;
+  }
+}
+
+/* STANDARD MOBILE PHONES */
+@media (max-width: 480px) {
+  .register-container {
+    padding: 10px;
+  }
+
+  .register-container form {
+    padding: 20px 15px;
+    border-radius: 8px;
+    box-shadow: none; /* Flatten UI for very small screens if desired */
+    border: 1px solid #eee;
+  }
+
+  .register-container h2 {
+    font-size: 1.25rem;
+    margin-top: 10px;
+  }
+
+  .register-container input {
+    padding: 12px 8px !important; /* Adjusting inline padding */
+  }
+
+  .register-container button {
+    width: 100%;
+    padding: 14px !important;
+  }
+}
+
+/* ==========================================================================
+   HOMEPAGE - BASE STYLES
+   ========================================================================== */
+
+.home-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  transition: all 0.3s ease;
+}
+
+.hero-section h1 {
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+
+.action-buttons button {
+  transition: transform 0.2s, background 0.3s;
+}
+
+.action-buttons button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+}
+
+.feature-card {
+  background: #ffffff;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.feature-card:hover {
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+  transform: translateY(-5px);
+}
+
+.feature-card h3 {
+  color: #2c3e50;
+  margin-bottom: 10px;
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+
+/* TABLETS & SMALL LAPTOPS (max-width: 992px) */
+@media (max-width: 992px) {
+  .hero-section h1 {
+    font-size: 2.5rem !important; /* Overriding inline 3rem */
+  }
+  
+  .features-grid {
+    gap: 20px !important;
+  }
+  
+  .feature-card {
+    width: 30% !important; /* Three across, but slightly smaller */
+    min-width: 200px;
+  }
+}
+
+/* LARGE PHONES / SMALL TABLETS (max-width: 600px) */
+@media (max-width: 600px) {
+  .home-container {
+    padding: 30px 15px !important;
+  }
+
+  .hero-section h1 {
+    font-size: 2rem !important;
+  }
+
+  .hero-section p {
+    font-size: 1rem !important;
+    padding: 0 10px;
+  }
+
+  .action-buttons div {
+    flex-direction: column; /* Stack Login/Register buttons */
+    align-items: center;
+    gap: 15px !important;
+  }
+
+  .action-buttons button {
+    width: 100%;
+    max-width: 280px;
+  }
+
+  .feature-card {
+    width: 100% !important; /* Stack features vertically */
+    max-width: 350px;
+  }
+}
+
+/* STANDARD MOBILE PHONES (max-width: 480px) */
+@media (max-width: 480px) {
+  .hero-section h1 {
+    font-size: 1.75rem !important;
+  }
+
+  .home-container {
+    padding: 20px 10px !important;
+  }
+
+  .features-grid {
+    margin-top: 40px !important;
+  }
+
+  .feature-card {
+    padding: 15px !important;
+  }
+}
+
+/* ==========================================================================
+   RESET PASSWORD PAGE - BASE STYLES
+   ========================================================================== */
+
+.reset-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: calc(100vh - 110px); /* Strict center, no scroll */
+  width: 100%;
+  padding: 20px;
+  /* Resetting inline values */
+  margin: 0 auto !important;
+  max-width: 100% !important;
+}
+
+.reset-container h2 {
+  margin-bottom: 15px;
+  color: #2c3e50;
+  font-size: 1.8rem;
+}
+
+.reset-container form {
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 400px;
+}
+
+.reset-container input {
+  width: 100%;
+  border: 1px solid #dcdde1;
+  border-radius: 6px;
+  font-size: 1rem;
+  transition: border-color 0.2s;
+}
+
+.reset-container input:disabled {
+  background-color: #f8f9fa !important; /* Visual cue for read-only */
+  cursor: not-allowed;
+}
+
+.reset-container button {
+  border-radius: 6px;
+  font-size: 1rem;
+  transition: opacity 0.3s ease;
+}
+
+.reset-container button:hover {
+  opacity: 0.9;
+}
+
+.reset-container p {
+  font-size: 0.9rem;
+}
+
+.reset-container p a {
+  color: #3498db;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+
+/* TABLETS & SMALL LAPTOPS */
+@media (max-width: 992px) {
+  .reset-container {
+    padding: 40px;
+  }
+  
+  .reset-container h2 {
+    font-size: 1.6rem;
+  }
+}
+
+/* LARGE PHONES / SMALL TABLETS */
+@media (max-width: 600px) {
+  .reset-container {
+    height: auto; 
+    min-height: calc(100vh - 70px);
+    padding: 30px 15px;
+  }
+
+  .reset-container form {
+    padding: 25px;
+    gap: 12px !important;
+  }
+
+  .reset-container h2 {
+    font-size: 1.4rem;
+  }
+}
+
+/* STANDARD MOBILE PHONES */
+@media (max-width: 480px) {
+  .reset-container {
+    padding: 10px;
+  }
+
+  .reset-container form {
+    padding: 20px 15px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  }
+
+  .reset-container h2 {
+    font-size: 1.25rem;
+  }
+
+  .reset-container input {
+    padding: 12px 10px !important;
+  }
+
+  .reset-container button {
+    padding: 12px !important;
+  }
+}
+
+/* ==========================================================================
+   SEARCH DOCTORS - EXTERNAL STYLES
+   ========================================================================== */
+
+.search-doctors-container {
+  padding: 40px 20px;
+  max-width: 1100px;
+  margin: 0 auto;
+  text-align: center;
+  min-height: calc(100vh - 80px);
+}
+
+.directory-title {
+  color: #2c3e50;
+  margin-bottom: 10px;
+  font-size: 2.2rem;
+}
+
+.error-message {
+  color: #e74c3c;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+/* Search Controls Layout */
+.search-controls {
+  margin-bottom: 40px;
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+.search-input, .dept-select {
+  padding: 12px 15px;
+  font-size: 1rem;
+  border-radius: 8px;
+  border: 1px solid #bdc3c7;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+.search-input {
+  width: 100%;
+  max-width: 400px;
+}
+
+.dept-select {
+  width: 100%;
+  max-width: 250px;
+  background: white;
+  cursor: pointer;
+}
+
+.search-input:focus, .dept-select:focus {
+  border: 1.5px solid #3498db;
+}
+
+/* Doctors Grid Layout */
+.doctors-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+}
+
+/* Doctor Card Styles */
+.doctor-card {
+  width: 280px;
+  background: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.doctor-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+}
+
+.doctor-thumb {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 15px;
+  border: 3px solid #f8f9fa;
+}
+.doctor-thumb:hover {
+  border-color: #3498db;
+  box-shadow: 0 0 0 4px rgba(52, 152, 219, 0.2);
+}
+
+.doctor-name {
+  margin: 10px 0;
+  color: #2c3e50;
+  font-size: 1.3rem;
+}
+
+.doctor-spec {
+  color: #e67e22;
+  font-weight: bold;
+  margin: 5px 0;
+}
+
+.doctor-exp {
+  color: #7f8c8d;
+  font-size: 0.9rem;
+}
+
+.book-btn {
+  margin-top: 20px;
+  padding: 12px;
+  background: #3498db;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.3s;
+}
+
+.book-btn:hover {
+  background: #2980b9;
+}
+
+.empty-msg {
+  color: #7f8c8d;
+  font-size: 1.2rem;
+  margin-top: 30px;
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+
+/* TABLETS (max-width: 992px) */
+@media (max-width: 992px) {
+  .search-input { max-width: 350px; }
+  .dept-select { max-width: 200px; }
+  .doctor-card { width: 250px; }
+}
+
+/* MOBILE LARGE (max-width: 600px) */
+@media (max-width: 600px) {
+  .search-controls {
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+  
+  .search-input, .dept-select {
+    max-width: 100%;
+  }
+
+  .doctor-card {
+    width: 100%;
+    max-width: 380px;
+  }
+}
+
+/* MOBILE SMALL (max-width: 480px) */
+@media (max-width: 480px) {
+  .search-doctors-container {
+    padding: 20px 15px;
+  }
+
+  .directory-title {
+    font-size: 1.6rem;
+  }
+
+  .doctor-card {
+    padding: 20px 15px;
+  }
+
+  .book-btn {
+    width: 100%;
+  }
+}
+
+/* ==========================================================================
+   BOOK APPOINTMENT - EXTERNAL STYLES
+   ========================================================================== */
+
+.book-appointment-container {
+  max-width: 550px;
+  margin: 40px auto;
+  padding: 30px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+.form-title {
+  color: #2c3e50;
+  margin-bottom: 15px;
+  font-size: 1.8rem;
+}
+
+/*.status-msg {
+  font-weight: bold;
+  padding: 10px;
+  border-radius: 6px;
+  margin-bottom: 20px;
+  font-size: 1.1rem;
+}
+
+.status-msg.success { color: #27ae60; background: #e8f6ef; }
+.status-msg.error { color: #e74c3c; background: #fdf2f2; }
+*/
+.appointment-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  text-align: left;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.appointment-form label {
+  font-weight: 600;
+  color: #34495e;
+  font-size: 0.9rem;
+}
+
+.appointment-form input, 
+.appointment-form select {
+  padding: 12px;
+  border: 1px solid #01030b;
+  border-radius: 6px;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+.appointment-form input:focus, 
+.appointment-form select:focus {
+  border: 1.5px solid #3498db;
+}
+
+.disabled-input {
+  background: #f1f2f6;
+  color: #7f8c8d;
+  cursor: not-allowed;
+  font-weight: bold;
+}
+
+.confirm-btn {
+  margin-top: 10px;
+  padding: 15px;
+  background: #2ecc71;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1.1rem;
+  transition: background 0.3s;
+}
+
+.confirm-btn:hover {
+  background: #27ae60;
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+
+/* TABLETS (max-width: 992px) */
+@media (max-width: 992px) {
+  .book-appointment-container {
+    max-width: 500px;
+    margin: 30px auto;
+  }
+}
+
+/* MOBILE LARGE (max-width: 600px) */
+@media (max-width: 600px) {
+  .book-appointment-container {
+    margin: 20px auto;
+    width: 90%;
+    padding: 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+  }
+
+  .form-title {
+    font-size: 1.5rem;
+  }
+}
+
+/* MOBILE SMALL (max-width: 480px) */
+@media (max-width: 480px) {
+  .book-appointment-container {
+    width: 95%;
+    padding: 15px;
+    border-radius: 8px;
+  }
+
+  .appointment-form input, 
+  .appointment-form select {
+    padding: 10px;
+    font-size: 0.95rem;
+  }
+
+  .confirm-btn {
+    font-size: 1rem;
+    padding: 12px;
+  }
+}
+
+/* ==========================================================================
+   VIEW PATIENT APPOINTMENTS - TABLE STYLES
+   ========================================================================== */
+
+.view-container {
+  padding: 40px 20px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.page-title {
+  color: #2c3e50;
+  margin-bottom: 10px;
+}
+
+.status-message {
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+/* Container to allow horizontal scroll on small screens */
+.table-responsive {
+  overflow-x: auto;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.appointment-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  background: white;
+}
+
+.appointment-table thead {
+  background: #8e44ad;
+  color: white;
+}
+
+.appointment-table th, 
+.appointment-table td {
+  padding: 15px;
+  border-bottom: 1px solid #eee;
+}
+.appointment-table tbody tr:hover {
+  background-color: #a38a8a7e;
+}
+.doc-name-cell {
+  font-weight: bold;
+  color: #2c3e50;
+}
+
+.dept-cell {
+  color: #e67e22;
+  font-weight: bold;
+}
+
+/* Status Badge Base Styles */
+.status-badge {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-weight: bold;
+  font-size: 0.85rem;
+  display: inline-block;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+
+/* TABLETS (max-width: 992px) */
+@media (max-width: 992px) {
+  .view-container {
+    max-width: 90%;
+  }
+}
+
+/* MOBILE LARGE (max-width: 600px) */
+@media (max-width: 600px) {
+  .view-container {
+    padding: 20px 10px;
+  }
+  
+  .page-title {
+    font-size: 1.5rem;
+  }
+
+  .appointment-table th, 
+  .appointment-table td {
+    padding: 10px;
+    font-size: 0.9rem;
+  }
+}
+
+/* MOBILE SMALL (max-width: 480px) */
+@media (max-width: 480px) {
+  .status-badge {
+    padding: 4px 8px;
+    font-size: 0.75rem;
+  }
+  
+  /* Make text smaller to fit more columns */
+  .appointment-table td {
+    font-size: 0.8rem;
+  }
+}
+
+/* ==========================================================================
+   VIEW PATIENT PRESCRIPTIONS - TABLE STYLES
+   ========================================================================== */
+
+.prescription-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  background: white;
+  min-width: 800px; /* Ensures table doesn't squash too much */
+}
+
+.prescription-table thead {
+  background: #16a085;
+  color: white;
+}
+
+.prescription-table th, 
+.prescription-table td {
+  padding: 15px;
+  border: 1px solid #2c2424;
+  vertical-align: top;
+}
+.prescription-table tbody tr:hover {
+  background-color: #eaeeefd8;
+}
+/* Doctor Column Details */
+.doc-name {
+  font-weight: bold;
+  color: #2c3e50;
+}
+
+.doc-email {
+  font-size: 0.85rem;
+  color: #7f8c8d;
+}
+
+.problem-cell {
+  font-weight: bold;
+}
+
+.pre-wrap-text {
+  white-space: pre-wrap; /* Maintains line breaks from the backend */
+  max-width: 250px;
+}
+
+.revisit-date {
+  color: #e67e22;
+  font-weight: bold;
+}
+
+.issued-date {
+  font-size: 0.9rem;
+  color: #7f8c8d;
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+
+/* TABLETS (max-width: 992px) */
+@media (max-width: 992px) {
+  .view-container {
+    padding: 20px;
+  }
+  
+  .prescription-table th, 
+  .prescription-table td {
+    padding: 10px;
+  }
+}
+
+/* LARGE PHONES / SMALL TABLETS (max-width: 600px) */
+@media (max-width: 600px) {
+  .page-title {
+    font-size: 1.5rem;
+    text-align: center;
+  }
+
+  /* Force vertical padding but allow horizontal scroll for the table */
+  .table-responsive {
+    border: 1px solid #ddd;
+  }
+}
+
+/* STANDARD MOBILE PHONES (max-width: 480px) */
+@media (max-width: 480px) {
+  .page-title {
+    font-size: 1.3rem;
+  }
+
+  .status-message {
+    font-size: 0.9rem;
+    text-align: center;
+  }
+
+  /* Minimize cell padding to fit more content on small screen swipe */
+  .prescription-table th, 
+  .prescription-table td {
+    padding: 8px;
+    font-size: 0.85rem;
+  }
+
+  .doc-email {
+    display: none; /* Hide email on very small screens to save space */
+  }
+}
+
+/* ==========================================================================
+   DOCTOR APPOINTMENTS TABLE STYLES
+   ========================================================================== */
+
+.view-container {
+  padding: 40px 20px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.page-title {
+  color: #2c3e50;
+  margin-bottom: 10px;
+  font-size: 2rem;
+}
+
+.status-message {
+  font-weight: bold;
+  margin-bottom: 25px;
+}
+
+/* Table container for horizontal scroll */
+.table-responsive {
+  overflow-x: auto;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  background: white;
+}
+
+.appointment-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  min-width: 750px; /* Prevents squashing on smaller viewports */
+}
+
+.appointment-table thead {
+  background: #2c3e50;
+  color: white;
+}
+
+.appointment-table th, 
+.appointment-table td {
+  padding: 16px;
+  border-bottom: 1px solid #eee;
+}
+
+.patient-name-cell {
+  font-weight: bold;
+  color: #34495e;
+}
+
+/* Status Dropdown Base Styles */
+.status-dropdown {
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  border: none;
+  outline: none;
+  font-size: 0.9rem;
+  transition: transform 0.2s ease;
+  width: 130px;
+}
+
+.status-dropdown:hover {
+  transform: scale(1.05);
+}
+
+.opt-default {
+  background: white;
+  color: black;
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+
+/* TABLETS (max-width: 992px) */
+@media (max-width: 992px) {
+  .appointment-table th, 
+  .appointment-table td {
+    padding: 12px;
+  }
+}
+
+/* MOBILE LARGE (max-width: 600px) */
+@media (max-width: 600px) {
+  .page-title {
+    font-size: 1.6rem;
+    text-align: center;
+  }
+  
+  .view-container {
+    padding: 20px 10px;
+  }
+}
+
+/* MOBILE SMALL (max-width: 480px) */
+@media (max-width: 480px) {
+  .page-title {
+    font-size: 1.4rem;
+  }
+
+  /* Reduce padding to fit content better during horizontal scroll */
+  .appointment-table th, 
+  .appointment-table td {
+    padding: 10px 8px;
+    font-size: 0.85rem;
+  }
+
+  .status-dropdown {
+    width: 110px;
+    padding: 6px 8px;
+    font-size: 0.8rem;
+  }
+}
+
+/* ==========================================================================
+   PATIENT VIEW TABLE STYLES
+   ========================================================================== */
+
+.view-container {
+  padding: 40px 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.page-title {
+  color: #2c3e50;
+  margin-bottom: 10px;
+  font-size: 1.8rem;
+}
+
+.status-message {
+  font-weight: bold;
+  margin-bottom: 25px;
+}
+
+/* Horizontal scroll container for large medical tables */
+.table-responsive {
+  overflow-x: auto;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  background: white;
+}
+
+.patient-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  min-width: 1000px; /* Essential to keep medical data readable on mobile */
+}
+
+.patient-table thead {
+  color: white;
+}
+
+.patient-table th, 
+.patient-table td {
+  padding: 14px 12px;
+  border-bottom: 1px solid #f1f1f1;
+  font-size: 0.95rem;
+}
+.patient-table tbody tr:hover {
+  background-color: #4b85a740;
+}
+
+.patient-name-cell {
+  font-weight: bold;
+  color: #2c3e50;
+}
+
+.address-cell {
+  max-width: 200px;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: ellipsis;
+}
+
+.delete-btn {
+  background: #e74c3c;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  cursor: pointer;
+  border-radius: 4px;
+  font-weight: bold;
+  transition: background 0.2s ease;
+}
+
+.delete-btn:hover {
+  background: #c0392b;
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+
+/* TABLETS (max-width: 992px) */
+@media (max-width: 992px) {
+  .view-container {
+    max-width: 95%;
+  }
+}
+
+/* LARGE PHONES / SMALL TABLETS (max-width: 600px) */
+@media (max-width: 600px) {
+  .page-title {
+    font-size: 1.4rem;
+    text-align: center;
+  }
+  
+  .view-container {
+    padding: 20px 10px;
+  }
+
+  .patient-table th, 
+  .patient-table td {
+    padding: 10px 8px;
+    font-size: 0.85rem;
+  }
+}
+
+/* STANDARD MOBILE PHONES (max-width: 480px) */
+@media (max-width: 480px) {
+  .page-title {
+    font-size: 1.2rem;
+  }
+
+  .status-message {
+    font-size: 0.85rem;
+  }
+
+  /* Make the delete button full width in its cell for easier tapping */
+  .delete-btn {
+    padding: 8px;
+    width: 100%;
+    font-size: 0.8rem;
+  }
+}
+
+/* ==========================================================================
+   ADD PRESCRIPTION
+   ========================================================================== */
+
+.add-prescription-container {
+  max-width: 650px;
+  margin: 40px auto;
+  padding: 30px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+.form-title {
+  color: #2c3e50;
+  margin-bottom: 10px;
+  font-size: 1.8rem;
+}
+
+.status-message {
+  font-weight: bold;
+  margin-bottom: 20px;
+  font-size: 0.95rem;
+}
+
+.prescription-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  text-align: left;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.prescription-form label {
+  font-weight: 600;
+  color: #34495e;
+  font-size: 0.9rem;
+}
+
+.prescription-form input, 
+.prescription-form select, 
+.prescription-form textarea {
+  padding: 12px;
+  border: 1px solid #323339;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.prescription-form input:focus, 
+.prescription-form select:focus, 
+.prescription-form textarea:focus {
+  border: 1.5px solid #3498db;
+  box-shadow: 0 0 5px rgba(52, 152, 219, 0.2);
+}
+
+.prescription-form textarea {
+  resize: vertical; /* Allows doctor to expand if needed */
+  min-height: 80px;
+}
+
+.save-btn {
+  margin-top: 10px;
+  padding: 14px;
+  background: #2ecc71;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1.1rem;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.save-btn:hover {
+  background: #27ae60;
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+
+/* TABLETS (max-width: 992px) */
+@media (max-width: 992px) {
+  .add-prescription-container {
+    max-width: 90%;
+    padding: 25px;
+  }
+}
+
+/* MOBILE LARGE (max-width: 600px) */
+@media (max-width: 600px) {
+  .add-prescription-container {
+    margin: 20px auto;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+  }
+
+  .form-title {
+    font-size: 1.5rem;
+  }
+
+  .prescription-form {
+    gap: 14px;
+  }
+}
+
+/* MOBILE SMALL (max-width: 480px) */
+@media (max-width: 480px) {
+  .add-prescription-container {
+    width: 95%;
+    padding: 15px;
+  }
+
+  .prescription-form label {
+    font-size: 0.85rem;
+  }
+
+  .prescription-form input, 
+  .prescription-form select, 
+  .prescription-form textarea {
+    padding: 10px;
+    font-size: 0.95rem;
+  }
+
+  .save-btn {
+    font-size: 1rem;
+    padding: 12px;
+  }
+}
+
+/* ==========================================================================
+   DOCTOR PRESCRIPTION HISTORY
+   ========================================================================== */
+
+.doctor-prescription-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  background: white;
+  min-width: 900px; /* Ensures medical details don't squash */
+}
+
+.doctor-prescription-table thead {
+  background: #27ae60;
+  color: white;
+}
+
+.doctor-prescription-table th, 
+.doctor-prescription-table td {
+  padding: 15px;
+ /* border-bottom: 1px solid #eee;*/
+ border: 1px solid #2c2424;
+  vertical-align: top;
+}
+.doctor-prescription-table tbody tr:hover {
+  background-color: #869ba134;
+}
+
+/* Patient Column Styling */
+.patient-name {
+  font-weight: bold;
+  color: #2c3e50;
+}
+
+.patient-email {
+  font-size: 0.85rem;
+  color: #f74904;
+}
+
+.problem-text {
+  font-weight: bold;
+  color: #2c3e50;
+}
+
+/* Preserved line breaks for medicine lists */
+.pre-wrap-text {
+  white-space: pre-wrap;
+  font-size: 0.95rem;
+  color: #34495e;
+  max-width: 250px;
+}
+
+.revisit-date-cell {
+  color: #e67e22;
+  font-weight: bold;
+}
+
+.date-issued-cell {
+  font-size: 0.9rem;
+  color: #f74904;
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+
+/* TABLETS (max-width: 992px) */
+@media (max-width: 992px) {
+  .view-container {
+    padding: 30px 15px;
+  }
+}
+
+/* LARGE PHONES / SMALL TABLETS (max-width: 600px) */
+@media (max-width: 600px) {
+  .page-title {
+    font-size: 1.6rem;
+    text-align: center;
+  }
+
+  .table-responsive {
+    border-radius: 6px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+}
+
+/* STANDARD MOBILE PHONES (max-width: 480px) */
+@media (max-width: 480px) {
+  .page-title {
+    font-size: 1.4rem;
+  }
+
+  .doctor-prescription-table th, 
+  .doctor-prescription-table td {
+    padding: 10px 8px;
+    font-size: 0.85rem;
+  }
+
+  /* Hide secondary info on tiny screens to improve horizontal swipe clarity */
+  .patient-email, .date-issued-cell {
+    font-size: 0.75rem;
+  }
+}
+
+/* ==========================================================================
+   DOCTOR DETAILS TABLE STYLES
+   ========================================================================== */
+
+.view-container {
+  padding: 40px 20px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.page-title {
+  color: #2c3e50;
+  margin-bottom: 10px;
+  font-size: 2rem;
+}
+
+.status-message {
+  color: #e74c3c;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+/* Scroll container for mobile responsiveness */
+.table-responsive {
+  overflow-x: auto;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  background: white;
+}
+
+.doctor-details-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  min-width: 800px; /* Ensures columns don't collide on mobile */
+}
+
+.doctor-details-table thead {
+  background: #8e44ad;
+  color: white;
+}
+
+.doctor-details-table th, 
+.doctor-details-table td {
+  padding: 15px;
+  border-bottom: 1px solid #eee;
+  vertical-align: middle;
+}
+.doctor-details-table tbody tr:hover {
+  background-color: #4b85a740;
+}
+
+.doctor-avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #f0f2f5;
+}
+
+.bold-text {
+  font-weight: bold;
+  color: #2c3e50;
+}
+
+.spec-text {
+  color: #ec4710;
+  font-weight: 600;
+}
+
+.delete-btn {
+  background-color: #e74c3c;
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.3s ease;
+}
+
+.delete-btn:hover {
+  background-color: #c0392b;
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+
+/* TABLETS (max-width: 992px) */
+@media (max-width: 992px) {
+  .view-container {
+    padding: 30px 15px;
+  }
+  
+  .doctor-details-table th, 
+  .doctor-details-table td {
+    padding: 12px 10px;
+  }
+}
+
+/* MOBILE LARGE (max-width: 600px) */
+@media (max-width: 600px) {
+  .page-title {
+    font-size: 1.6rem;
+    text-align: center;
+  }
+
+  .doctor-avatar {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* MOBILE SMALL (max-width: 480px) */
+@media (max-width: 480px) {
+  .page-title {
+    font-size: 1.4rem;
+  }
+
+  .doctor-details-table th, 
+  .doctor-details-table td {
+    padding: 10px 8px;
+    font-size: 0.85rem;
+  }
+
+  .delete-btn {
+    padding: 6px 10px;
+    font-size: 0.8rem;
+  }
+}
+
+/* ==========================================================================
+   VIEW ALL RECEPTIONIST STYLES
+   ========================================================================== */
+
+
+.view-container {
+  padding: 40px 20px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.page-title {
+  color: #2c3e50;
+  margin-bottom: 10px;
+  font-size: 2rem;
+  border-bottom: 2px solid #8e44ad; /* Admin theme accent */
+  display: inline-block;
+  padding-bottom: 5px;
+}
+
+.status-message {
+  color: #e74c3c;
+  font-weight: bold;
+  margin: 15px 0;
+}
+
+.table-responsive {
+  overflow-x: auto;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  background: white;
+  margin-top: 20px;
+}
+
+.staff-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  min-width: 850px;
+}
+
+.staff-table thead {
+  background: #8e44ad;
+  color: white;
+}
+
+.staff-table th, 
+.staff-table td {
+  padding: 16px;
+  border-bottom: 1px solid #f1f1f1;
+}
+.staff-table tbody tr:hover {
+  background-color: #4b85a740;
+}
+.staff-avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #eee;
+}
+
+.bold-text {
+  font-weight: bold;
+  color: #2c3e50;
+}
+
+.dept-tag {
+  color: #f05a10;
+  font-weight: 600;
+}
+
+.delete-btn {
+  background: #e74c3c;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.delete-btn:hover {
+  background: #c0392b;
+  box-shadow: 0 2px 8px rgba(231, 76, 60, 0.4);
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+
+/* TABLETS (max-width: 992px) */
+@media (max-width: 992px) {
+  .view-container {
+    max-width: 95%;
+  }
+}
+
+/* LARGE PHONES / SMALL TABLETS (max-width: 600px) */
+@media (max-width: 600px) {
+  .page-title {
+    font-size: 1.6rem;
+    text-align: center;
+    display: block;
+    margin: 0 auto 10px;
+  }
+
+  .staff-table th, 
+  .staff-table td {
+    padding: 12px 10px;
+  }
+}
+
+/* STANDARD MOBILE PHONES (max-width: 480px) */
+@media (max-width: 480px) {
+  .page-title {
+    font-size: 1.4rem;
+  }
+
+  .staff-avatar {
+    width: 40px;
+    height: 40px;
+  }
+
+  .staff-table th, 
+  .staff-table td {
+    padding: 10px 8px;
+    font-size: 0.85rem;
+  }
+
+  .delete-btn {
+    padding: 6px 10px;
+    font-size: 0.8rem;
+  }
+}
+
+/* ==========================================================================
+   MASTER SCHEDULE TABLE STYLES
+   ========================================================================== */
+
+.view-container {
+  padding: 40px 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.page-title {
+  color: #2c3e50;
+  margin-bottom: 10px;
+  font-size: 2rem;
+}
+
+.status-message {
+  color: #e74c3c;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+/* Horizontal scroll for many columns */
+.table-responsive {
+  overflow-x: auto;
+  border-radius: 10px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  background: white;
+}
+
+.master-schedule-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  min-width: 1000px; /* Ensures all 7 columns remain readable */
+}
+
+.master-schedule-table thead {
+  background: #34495e;
+  color: white;
+}
+
+.master-schedule-table th, 
+.master-schedule-table td {
+  padding: 15px;
+  border-bottom: 1px solid #f1f1f1;
+  font-size: 0.95rem;
+}
+.master-schedule-table tbody tr:hover {
+  background-color:#8e818644;
+}
+.bold-text {
+  font-weight: bold;
+  color: #2c3e50;
+}
+
+.dept-cell {
+  color: #e67e22;
+  font-weight: bold;
+}
+
+.doc-cell {
+  color: #2980b9;
+  font-weight: 500;
+}
+
+/* Status Pill Styling */
+.status-pill {
+  padding: 4px 10px;
+  border-radius: 15px;
+  font-size: 0.85rem;
+  font-weight: bold;
+  text-transform: capitalize;
+  background: #f1c40f; /* Default Scheduled color */
+  color: #000;
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+
+/* TABLETS (max-width: 992px) */
+@media (max-width: 992px) {
+  .view-container {
+    max-width: 95%;
+  }
+}
+
+/* LARGE PHONES / SMALL TABLETS (max-width: 600px) */
+@media (max-width: 600px) {
+  .page-title {
+    font-size: 1.6rem;
+    text-align: center;
+  }
+  
+  .view-container {
+    padding: 20px 10px;
+  }
+
+  .master-schedule-table th, 
+  .master-schedule-table td {
+    padding: 12px 8px;
+    font-size: 0.85rem;
+  }
+}
+
+/* STANDARD MOBILE PHONES (max-width: 480px) */
+@media (max-width: 480px) {
+  .page-title {
+    font-size: 1.4rem;
+  }
+
+  .master-schedule-table th, 
+  .master-schedule-table td {
+    padding: 10px 6px;
+    font-size: 0.8rem;
+  }
+}
+
+/* ==========================================================================
+   SYSTEM USERS TABLE STYLES
+   ========================================================================== */
+
+.view-container {
+  padding: 40px 20px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.page-title {
+  color: #2c3e50;
+  margin-bottom: 10px;
+  font-size: 2rem;
+}
+
+.status-message {
+  color: #e74c3c;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+.table-responsive {
+  overflow-x: auto;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  background: white;
+}
+
+.users-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  min-width: 600px; /* Users table has fewer columns, so min-width is lower */
+}
+
+.users-table thead {
+  background: #34495e;
+  color: white;
+}
+
+.users-table th, 
+.users-table td {
+  padding: 15px;
+  border-bottom: 1px solid #eee;
+}
+.users-table tbody tr:hover {
+  background-color: #822cc329;
+}
+.user-name-cell {
+  font-weight: 500;
+  color: #2c3e50;
+}
+
+/* Role Badges */
+.role-badge {
+  font-weight: bold;
+  text-transform: capitalize;
+  padding: 5px 12px;
+  border-radius: 15px;
+  font-size: 0.85rem;
+  display: inline-block;
+}
+
+/* Dynamic Role Colors */
+.role-badge.admin { background: #8e44ad; color: white; }
+.role-badge.doctor { background: #3498db; color: white; }
+.role-badge.receptionist { background: #16a085; color: white; }
+.role-badge.patient { background: #bdc3c7; color: #2c3e50; }
+
+.deactivate-btn {
+  background-color: #e74c3c;
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.3s ease;
+}
+
+.deactivate-btn:hover {
+  background-color: #c0392b;
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+
+/* TABLETS (max-width: 992px) */
+@media (max-width: 992px) {
+  .view-container {
+    max-width: 90%;
+  }
+}
+
+/* MOBILE LARGE (max-width: 600px) */
+@media (max-width: 600px) {
+  .page-title {
+    font-size: 1.6rem;
+    text-align: center;
+  }
+  
+  .view-container {
+    padding: 20px 10px;
+  }
+}
+
+/* MOBILE SMALL (max-width: 480px) */
+@media (max-width: 480px) {
+  .page-title {
+    font-size: 1.4rem;
+  }
+
+  .users-table th, 
+  .users-table td {
+    padding: 10px 8px;
+    font-size: 0.85rem;
+  }
+
+  .role-badge {
+    padding: 3px 8px;
+    font-size: 0.75rem;
+  }
+
+  .deactivate-btn {
+    padding: 6px 10px;
+    font-size: 0.8rem;
+  }
+}
+
+/* ==========================================================================
+   ADMIN DASHBOARD - EXTERNAL STYLES
+   ========================================================================== */
+
+.admin-dashboard-container {
+  padding: 40px 20px;
+  max-width: 1000px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.dashboard-title {
+  color: #2c3e50;
+  margin-bottom: 10px;
+  font-size: 2.2rem;
+}
+
+.status-message {
+  color: #e74c3c;
+  font-weight: bold;
+  margin-bottom: 30px;
+}
+
+.loading-state {
+  padding: 50px;
+}
+
+.loading-text {
+  color: #7f8c8d;
+  font-style: italic;
+}
+
+/* Stats Grid Layout */
+.stats-grid {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  margin-top: 30px;
+}
+
+/* Base Card Styles */
+.stat-card {
+  flex: 1;
+  padding: 35px 20px;
+  border-radius: 12px;
+  color: white;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  min-width: 220px;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.stat-label {
+  margin: 0 0 15px 0;
+  font-size: 1.1rem;
+  opacity: 0.9;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.stat-count {
+  font-size: 3.5rem;
+  margin: 0;
+  font-weight: 800;
+  line-height: 1;
+}
+
+/* Specific Card Colors */
+.doctor-stat { background: #3498db; }
+.reception-stat { background: #e67e22; }
+.patient-stat { background: #2ecc71; }
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+
+/* TABLETS (max-width: 992px) */
+@media (max-width: 992px) {
+  .stats-grid {
+    gap: 20px;
+  }
+  
+  .stat-card {
+    padding: 25px 15px;
+  }
+
+  .stat-count {
+    font-size: 3rem;
+  }
+}
+
+/* LARGE PHONES / SMALL TABLETS (max-width: 600px) */
+@media (max-width: 600px) {
+  .stats-grid {
+    flex-direction: column; /* Stack cards vertically */
+    align-items: center;
+  }
+
+  .stat-card {
+    width: 100%;
+    max-width: 400px;
+    min-width: unset;
+  }
+
+  .dashboard-title {
+    font-size: 1.8rem;
+  }
+}
+
+/* STANDARD MOBILE PHONES (max-width: 480px) */
+@media (max-width: 480px) {
+  .admin-dashboard-container {
+    padding: 20px 10px;
+  }
+
+  .stat-card {
+    padding: 20px;
+  }
+
+  .stat-count {
+    font-size: 2.5rem;
+  }
+
+  .stat-label {
+    font-size: 0.9rem;
+  }
+}
+
+/* ==========================================================================
+   EDIT PROFILES - EXTERNAL STYLES
+   ========================================================================== */
+
+.edit-profiles-container {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 20px;
+  text-align: center;
+}
+
+.subtitle {
+  color: #7f8c8d;
+  margin-bottom: 30px;
+}
+
+/* Button Group Layout */
+.profile-toggle-group {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.toggle-btn {
+  padding: 15px 30px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  transition: all 0.3s ease;
+}
+
+.toggle-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+}
+
+/* View Wrapper (Container for mounted components) */
+.edit-view-wrapper {
+  padding: 30px 20px;
+  border-radius: 10px;
+  background: #fdfdfd;
+  position: relative;
+  box-shadow: inset 0 0 10px rgba(0,0,0,0.02);
+}
+
+.doctor-border { border: 2px solid #3498db; }
+.reception-border { border: 2px solid #e67e22; }
+
+.close-view-btn {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: #e74c3c;
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.2s;
+}
+
+.close-view-btn:hover {
+  background: #c0392b;
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+
+/* TABLETS (max-width: 992px) */
+@media (max-width: 992px) {
+  .edit-profiles-container {
+    max-width: 90%;
+  }
+}
+
+/* LARGE PHONES / SMALL TABLETS (max-width: 600px) */
+@media (max-width: 600px) {
+  .profile-toggle-group {
+    flex-direction: column; /* Stack buttons vertically */
+    align-items: center;
+    gap: 15px;
+  }
+
+  .toggle-btn {
+    width: 100%;
+    max-width: 300px;
+  }
+
+  .edit-view-wrapper {
+    padding: 60px 15px 20px; /* Extra top padding for the close button */
+  }
+}
+
+/* STANDARD MOBILE PHONES (max-width: 480px) */
+@media (max-width: 480px) {
+  .page-title {
+    font-size: 1.5rem;
+  }
+
+  .toggle-btn {
+    font-size: 1rem;
+    padding: 12px 20px;
+  }
+
+  .close-view-btn {
+    width: 100%; /* Make close button prominent on small screens */
+    position: static; /* Move it back into the flow */
+    margin-bottom: 20px;
+  }
+}
+
+/* ==========================================================================
+   ADD DOCTOR - EXTERNAL STYLES
+   ========================================================================== */
+
+.add-doctor-container {
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 30px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+.form-title {
+  color: #2c3e50;
+  margin-bottom: 10px;
+  font-size: 1.8rem;
+}
+
+.status-message {
+  color: green;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+.admin-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  text-align: left;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.admin-form label {
+  font-weight: 600;
+  color: #34495e;
+  font-size: 0.9rem;
+}
+
+.admin-form input, .admin-form select {
+  padding: 12px;
+  border: 1px solid #18191f8d;
+  border-radius: 6px;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+.admin-form input:focus, .admin-form select:focus {
+  border:1.5px solid #3498db;
+}
+
+/* File Input Styling */
+.file-input {
+  border: none !important;
+  padding: 5px 0 !important;
+  font-size: 0.9rem;
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+
+/* TABLETS (max-width: 992px) */
+@media (max-width: 992px) {
+  .add-doctor-container {
+    max-width: 80%;
+  }
+}
+
+/* MOBILE LARGE (max-width: 600px) */
+@media (max-width: 600px) {
+  .add-doctor-container {
+    margin: 20px auto;
+    width: 90%;
+    padding: 20px;
+  }
+
+  .form-title {
+    font-size: 1.5rem;
+  }
+}
+
+/* MOBILE SMALL (max-width: 480px) */
+@media (max-width: 480px) {
+  .add-doctor-container {
+    width: 95%;
+    padding: 15px;
+  }
+
+  .admin-form label {
+    font-size: 0.85rem;
+  }
+
+  .admin-form input {
+    padding: 10px;
+    font-size: 0.95rem;
+  }
+
+  .submit-btn {
+    font-size: 1rem;
+  }
+}
+
+/* ==========================================================================
+   ADD RECEPTIONIST - EXTERNAL STYLES
+   ========================================================================== */
+
+.add-receptionist-container {
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 30px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+.form-title {
+  color: #2c3e50;
+  margin-bottom: 10px;
+  font-size: 1.8rem;
+}
+
+.status-message {
+  color: green;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+.admin-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  text-align: left;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.admin-form label {
+  font-weight: 600;
+  color: #34495e;
+  font-size: 0.9rem;
+}
+
+.admin-form input, 
+.admin-form select {
+  padding: 12px;
+  border: 1px solid #18191f8d;
+  border-radius: 6px;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.3s;
+  background-color: #fff;
+}
+
+.admin-form input:focus, 
+.admin-form select:focus {
+  border: 1.5px solid #3498db;
+}
+
+/* Chrome/Safari/Edge: Remove arrows from number input */
+.admin-form input::-webkit-outer-spin-button,
+.admin-form input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.file-input {
+  border: none !important;
+  padding: 5px 0 !important;
+  font-size: 0.9rem;
+  background: transparent !important;
+}
+
+.submit-btn {
+  margin-top: 15px;
+  padding: 14px;
+  background: #2c3e50;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1.1rem;
+  transition: background 0.3s ease;
+}
+
+.submit-btn:hover {
+  background: #27ae60;
+  color: white;
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+
+/* TABLETS (max-width: 992px) */
+@media (max-width: 992px) {
+  .add-receptionist-container {
+    max-width: 80%;
+  }
+}
+
+/* MOBILE LARGE (max-width: 600px) */
+@media (max-width: 600px) {
+  .add-receptionist-container {
+    margin: 20px auto;
+    width: 90%;
+    padding: 20px;
+  }
+
+  .form-title {
+    font-size: 1.5rem;
+  }
+}
+
+/* MOBILE SMALL (max-width: 480px) */
+@media (max-width: 480px) {
+  .add-receptionist-container {
+    width: 95%;
+    padding: 15px;
+  }
+
+  .admin-form label {
+    font-size: 0.85rem;
+  }
+
+  .admin-form input, 
+  .admin-form select {
+    padding: 10px;
+    font-size: 0.95rem;
+  }
+
+  .submit-btn {
+    font-size: 1rem;
+    padding: 12px;
+  }
+}
+
+/* ==========================================================================
+   EDIT PROFILE / DOCTOR EDIT - EXTERNAL STYLES
+   ========================================================================== */
+
+.edit-profile-container {
+  max-width: 550px;
+  margin: 20px auto;
+  text-align: center;
+  padding: 10px;
+}
+
+.section-title {
+  color: #2c3e50;
+  margin-bottom: 15px;
+}
+
+/* Search Form */
+.search-form {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.search-input-field {
+  padding: 12px;
+  width: 75%;
+  border: 1px solid #dcdde1;
+  border-radius: 6px;
+  outline: none;
+}
+
+.search-btn {
+  padding: 10px 20px;
+  background: #34495e;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.status-message {
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+/* Edit Form Wrapper */
+.edit-form-wrapper {
+  animation: fadeIn 0.5s ease;
+}
+
+.divider {
+  margin: 25px 0;
+  border: 0;
+  border-top: 1px solid #eee;
+}
+
+.profile-preview-img {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #2ecc71;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  margin-bottom: 20px;
+}
+
+/* Form Layout */
+.profile-edit-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  text-align: left;
+}
+
+.profile-edit-form label {
+  font-weight: bold;
+  font-size: 0.9rem;
+  color: #34495e;
+  margin-bottom: 4px;
+}
+
+.profile-edit-form input, 
+.profile-edit-form select {
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+.file-upload-input {
+  border: 1px dashed #2ecc71 !important;
+  background: #f9f9f9;
+  cursor: pointer;
+}
+
+.disabled-input {
+  background: #e0e0e0;
+  color: #7f8c8d;
+  cursor: not-allowed;
+  font-weight: bold;
+  border: 1px solid #ccc;
+}
+
+.save-changes-btn {
+  padding: 14px;
+  background: #27ae60;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1.1rem;
+  margin-top: 10px;
+  transition: background 0.3s;
+}
+
+.save-changes-btn:hover {
+  background: #219150;
+}
+
+.profile-edit-form input:focus, 
+.profile-edit-form select:focus,
+.search-input-field:focus {
+  outline: none;
+  border: 1.5px solid skyblue !important;
+  box-shadow: 0 0 5px rgba(135, 206, 235, 0.3); 
+  transition: border 0.2s ease-in-out;
+}
+
+.disabled-input:focus {
+  border: 1px solid #ccc !important;
+  box-shadow: none !important;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+
+/* TABLETS (max-width: 992px) */
+@media (max-width: 992px) {
+  .edit-profile-container {
+    max-width: 90%;
+  }
+}
+
+/* MOBILE LARGE (max-width: 600px) */
+@media (max-width: 600px) {
+  .search-form {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .search-input-field {
+    width: 100%;
+  }
+
+  .search-btn {
+    width: 100%;
+  }
+
+  .profile-preview-img {
+    width: 120px;
+    height: 120px;
+  }
+}
+
+/* STANDARD MOBILE PHONES (max-width: 480px) */
+@media (max-width: 480px) {
+  .profile-edit-form input, 
+  .profile-edit-form select {
+    padding: 10px;
+    font-size: 0.95rem;
+  }
+
+  .save-changes-btn {
+    font-size: 1rem;
+  }
+}
+
+/* ==========================================================================
+   EDIT RECEPTIONIST - EXTERNAL STYLES
+   ========================================================================== */
+
+/* SKYBLUE FOCUS TARGETING */
+.profile-edit-form input:focus, 
+.profile-edit-form select:focus,
+.search-input-field:focus {
+  outline: none;
+  border: 1.5px solid skyblue !important;
+  transition: border 0.2s ease;
+}
+
+.edit-profile-container {
+  max-width: 500px;
+  margin: 20px auto;
+  text-align: center;
+  padding: 10px;
+}
+
+.search-form {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.search-input-field {
+  padding: 10px;
+  width: 70%;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.rec-theme-btn {
+  background: #d35400;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  padding: 10px 20px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.profile-preview-img.rec-border {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #e67e22;
+}
+
+.file-upload-input.rec-dashed {
+  padding: 10px;
+  border: 1px dashed #e67e22;
+  border-radius: 5px;
+  background: #f9f9f9;
+}
+
+.rec-bg {
+  background: #e67e22;
+}
+
+.save-changes-btn {
+  padding: 12px;
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  margin-top: 10px;
+  border-radius: 5px;
+  font-size: 1.1rem;
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+
+@media (max-width: 992px) {
+  .edit-profile-container { max-width: 90%; }
+}
+
+@media (max-width: 600px) {
+  .search-form {
+    flex-direction: column;
+    align-items: center;
+  }
+  .search-input-field { width: 100%; }
+  .rec-theme-btn { width: 100%; }
+  .profile-preview-img.rec-border { width: 120px; height: 120px; }
+}
+
+@media (max-width: 480px) {
+  .profile-edit-form input, 
+  .profile-edit-form select {
+    padding: 10px;
+    font-size: 0.95rem;
+  }
+  .save-changes-btn { font-size: 1rem; }
+}
+
